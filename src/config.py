@@ -1,0 +1,54 @@
+"""Central paths and settings. Everything reads from here."""
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")
+
+DATA_DIR = ROOT / "data"
+RAW_DIR = DATA_DIR / "raw"
+CACHE_DIR = DATA_DIR / "cache"
+SCHEMES_JSON = DATA_DIR / "schemes.json"
+CHUNKS_JSON = DATA_DIR / "chunks.json"
+INDEX_NPY = CACHE_DIR / "chunk_vectors.npy"
+INDEX_META = CACHE_DIR / "chunk_vectors_meta.json"
+EMBED_CACHE_DB = CACHE_DIR / "embed_cache.sqlite"
+MODEL_CALL_LOG = CACHE_DIR / "model_calls.log"
+EVAL_DIR = ROOT / "eval"
+
+# ---- Param 2 Embedding ----
+# EMBED_BACKEND: "api" (BharatGen hosted API, until 17 Dec 6 pm) or
+#                "local" (bharatgenai/Param2-Embedding-1.4B from Hugging Face).
+EMBED_BACKEND = os.getenv("EMBED_BACKEND", "api").lower()
+# Same model either way. 2048 dims can be cut to 1024/512/256 with little loss
+# (model card). Use the SAME value for index and queries.
+EMBED_DIM = int(os.getenv("EMBED_DIM", "1024"))
+# From the model card: queries get a task instruction, documents get none.
+QUERY_INSTRUCTION = os.getenv("QUERY_INSTRUCTION", "Retrieve text based on user query.")
+
+PARAM_API_URL = os.getenv("PARAM_API_URL", "")
+PARAM_API_KEY = os.getenv("PARAM_API_KEY", "")
+PARAM_MODEL = os.getenv("PARAM_MODEL", "bharatgenai/Param2-Embedding-1.4B")
+PARAM_BATCH = int(os.getenv("PARAM_BATCH", "32"))
+# Set to 0 only if the API rejects the "instruction"/"dimensions" fields (HTTP 400).
+API_SEND_EXTRAS = os.getenv("API_SEND_EXTRAS", "1") == "1"
+
+LOCAL_MODEL_ID = os.getenv("LOCAL_MODEL_ID", "bharatgenai/Param2-Embedding-1.4B")
+LOCAL_BATCH = int(os.getenv("LOCAL_BATCH", "8"))
+LOCAL_MAX_LEN = int(os.getenv("LOCAL_MAX_LEN", "512"))  # tokens; chunks are short
+
+# Leave empty: the model uses the instruction mechanism above, not text prefixes.
+QUERY_PREFIX = os.getenv("QUERY_PREFIX", "")
+DOC_PREFIX = os.getenv("DOC_PREFIX", "")
+
+# DEV ONLY: character n-gram hashing instead of the API, so the pipeline can be
+# tested before the key arrives. It is not an AI model, but it is also useless
+# across languages. MUST be 0 for the submission.
+DEV_FAKE_EMBED = os.getenv("DEV_FAKE_EMBED", "0") == "1"
+
+CHUNK_MAX_CHARS = 1500
+
+for d in (DATA_DIR, RAW_DIR, CACHE_DIR):
+    d.mkdir(parents=True, exist_ok=True)

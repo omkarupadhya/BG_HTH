@@ -1,0 +1,64 @@
+query,language,expected_slug,note
+I own a small piece of farmland and need yearly cash support for seeds and fertiliser,en,pm-kisan,income support farmer
+मेरे पास थोड़ी खेती की ज़मीन है और बीज खाद के लिए हर साल पैसे की मदद चाहिए,hi,pm-kisan,
+माझ्याकडे थोडी शेतजमीन आहे आणि बियाणे खतासाठी दरवर्षी पैशांची मदत हवी आहे,mr,pm-kisan,
+எனக்கு கொஞ்சம் விவசாய நிலம் உள்ளது விதை உரத்திற்கு ஆண்டுதோறும் பண உதவி வேண்டும்,ta,pm-kisan,
+kisan hu mujhe saal ke 6000 rupaye wali yojana chahiye,hinglish,pm-kisan,
+I want a loan to start a small tailoring shop,en,pmmy,business loan
+मुझे अपनी छोटी दुकान शुरू करने के लिए बिना गारंटी लोन चाहिए,hi,pmmy,
+எனக்கு சொந்தமாக சிறு தொழில் தொடங்க கடன் வேண்டும்,ta,pmmy,
+আমি একটা ছোট ব্যবসা শুরু করতে চাই তার জন্য ঋণ দরকার,bn,pmmy,
+I live in a village in a kutcha house and want help to build a pucca house,en,pmay-g,rural housing
+मैं गाँव में कच्चे घर में रहता हूँ पक्का घर बनाने के लिए सरकारी मदद चाहिए,hi,pmay-g,
+నేను గ్రామంలో పూరి గుడిసెలో ఉంటాను పక్కా ఇల్లు కట్టుకోవడానికి సహాయం కావాలి,te,pmay-g,
+I am pregnant with my first child and want cash support from the government,en,pmmvy,maternity
+मैं पहली बार गर्भवती हूँ क्या सरकार से कुछ पैसे मिलेंगे,hi,pmmvy,
+मी गरोदर आहे पहिल्या बाळासाठी सरकारकडून काही मदत मिळेल का,mr,pmmvy,
+আমি প্রথমবার গর্ভবতী সরকার থেকে কোনো আর্থিক সাহায্য পাব কি,bn,pmmvy,
+I am a woman from a scheduled caste and want a bank loan for a new manufacturing unit,en,sui,SC/ST/women enterprise loan
+मैं अनुसूचित जाति की महिला हूँ और नया कारखाना शुरू करने के लिए बैंक लोन चाहिए,hi,sui,
+I want to set up a new micro enterprise and get a government subsidy on the project loan,en,pmegp,credit linked subsidy
+नया उद्योग लगाने के लिए लोन पर सरकारी सब्सिडी चाहिए,hi,pmegp,
+I am 22 and want a paid internship in a big company,en,pmis,internship
+मैं 22 साल का हूँ और किसी बड़ी कंपनी में इंटर्नशिप चाहता हूँ जिसमें पैसे मिलें,hi,pmis,
+ನಾನು ೨೨ ವರ್ಷದವನು ದೊಡ್ಡ ಕಂಪನಿಯಲ್ಲಿ ಹಣ ಸಿಗುವ ಇಂಟರ್ನ್‌ಶಿಪ್ ಬೇಕು,kn,pmis,
+I am a girl studying engineering diploma and need a scholarship,en,psgs-deg,girls technical education
+मैं लड़की हूँ और इंजीनियरिंग पढ़ रही हूँ मुझे छात्रवृत्ति चाहिए,hi,psgs-deg,
+I am a senior citizen with diabetes and below poverty line and need a glucometer,en,vspgsc,Kerala
+എനിക്ക് പ്രമേഹമുണ്ട് പ്രായമായ ആളാണ് ഗ്ലൂക്കോമീറ്റർ സൗജന്യമായി വേണം,ml,vspgsc,
+I live in Punjab and need health insurance for hospital treatment,en,mmsby,Punjab health insurance
+ਮੈਨੂੰ ਹਸਪਤਾਲ ਦੇ ਇਲਾਜ ਲਈ ਸਿਹਤ ਬੀਮਾ ਚਾਹੀਦਾ ਹੈ ਮੈਂ ਪੰਜਾਬ ਵਿੱਚ ਰਹਿੰਦਾ ਹਾਂ,pa,mmsby,
+I studied in a government school in Tamil Nadu and need monthly money for college as a girl,en,pudhumai-penn-scheme,TN girls higher ed
+நான் அரசுப் பள்ளியில் படித்த மாணவி கல்லூரி படிப்புக்கு மாதம் பண உதவி வேண்டும்,ta,pudhumai-penn-scheme,
+I am from an OBC family and want free coaching for competitive exams,en,fcssos,free coaching
+मैं ओबीसी परिवार से हूँ प्रतियोगी परीक्षा के लिए मुफ्त कोचिंग चाहिए,hi,fcssos,
+My husband died and I need a monthly pension,en,ignwps,widow pension
+मेरे पति की मृत्यु हो गई है मुझे हर महीने पेंशन चाहिए,hi,ignwps,
+என் கணவர் இறந்துவிட்டார் மாதந்தோறும் ஓய்வூதியம் வேண்டும்,ta,ignwps,
+আমার স্বামী মারা গেছেন আমি মাসিক ভাতা চাই,bn,ignwps,
+I am above 60 years old and poor and need an old age pension,en,nsap-ignoaps,old age pension
+मेरी उम्र 65 साल है गरीब हूँ बुढ़ापे की पेंशन चाहिए,hi,nsap-ignoaps,
+माझे वय ६५ आहे मला वृद्धापकाळ पेन्शन हवी आहे,mr,nsap-ignoaps,
+I have a severe disability and need a monthly pension,en,igndps,disability pension
+मैं दिव्यांग हूँ मुझे विकलांगता पेंशन चाहिए,hi,igndps,
+I sell vegetables on a cart and need a small working capital loan,en,pm-svanidhi,street vendors
+मैं ठेले पर सब्ज़ी बेचता हूँ थोड़ा सा लोन चाहिए,hi,pm-svanidhi,
+હું લારી પર શાકભાજી વેચું છું મને નાની લોન જોઈએ છે,gu,pm-svanidhi,
+I do not have a bank account and want to open one with zero balance,en,pmjdy,banking
+मेरा बैंक खाता नहीं है ज़ीरो बैलेंस खाता खोलना है,hi,pmjdy,
+I work in the unorganised sector and want a guaranteed pension after 60,en,apy,pension unorganised
+मैं मज़दूरी करता हूँ 60 साल के बाद पक्की पेंशन चाहिए,hi,apy,
+I want cheap accident insurance for a few rupees a year,en,pmsby,accident insurance
+मुझे साल में कुछ रुपये में दुर्घटना बीमा चाहिए,hi,pmsby,
+I want low cost life insurance through my bank account,en,pmjjby,life insurance
+My crop was destroyed by heavy rain and I want insurance compensation,en,pmfby,crop insurance
+बारिश से मेरी फसल खराब हो गई है फसल बीमा का पैसा चाहिए,hi,pmfby,
+అకాల వర్షంతో నా పంట నాశనమైంది పంట బీమా కావాలి,te,pmfby,
+I am a farmer and need short term credit for farming at low interest,en,kcc,farm credit
+किसान हूँ खेती के लिए कम ब्याज पर कर्ज़ चाहिए,hi,kcc,
+We still cook on wood and want a free LPG gas connection,en,pmuy,LPG
+हम लकड़ी पर खाना बनाते हैं मुफ्त गैस कनेक्शन चाहिए,hi,pmuy,
+I want guaranteed wage work for 100 days in my village,en,mgnrega,rural jobs
+गाँव में 100 दिन का पक्का काम चाहिए,hi,mgnrega,
+I am a carpenter and want skill training and a toolkit,en,pmv,artisans
+मैं बढ़ई हूँ मुझे औज़ार और ट्रेनिंग चाहिए,hi,pmv,
