@@ -50,5 +50,14 @@ DEV_FAKE_EMBED = os.getenv("DEV_FAKE_EMBED", "0") == "1"
 
 CHUNK_MAX_CHARS = 1500
 
+# ---- Ranking rules (deterministic, no model) ----
+# FAQ answers are long and generic ("how do I apply", "is there a fee"), so one
+# FAQ chunk of a big scheme often beat the scheme that really fits. A small
+# penalty fixes this; results are stable for any value from 0.04 to 0.10.
+FAQ_PENALTY = float(os.getenv("FAQ_PENALTY", "0.05"))
+# With no state chosen, a national scheme applies to everyone, so it goes ahead
+# of a near-identical state copy (e.g. old-age pension: central vs Goa).
+CENTRAL_BOOST = float(os.getenv("CENTRAL_BOOST", "0.02"))
+
 for d in (DATA_DIR, RAW_DIR, CACHE_DIR):
     d.mkdir(parents=True, exist_ok=True)

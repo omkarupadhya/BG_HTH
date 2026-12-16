@@ -1,7 +1,9 @@
 """Semantic scheme search: embed the query, cosine against chunks, group by scheme.
 
 Scheme score = best chunk score + 0.1 * second best (rewards schemes that match
-in more than one section). Hard filters (level, state, tag) apply before ranking.
+in more than one section). Two fixed rules (see config.py): FAQ chunks get a
+small penalty, and Central schemes a small boost when no state is chosen.
+Hard filters (level, state, tag) apply before ranking.
 
 Also contains a BM25 keyword baseline (plain statistics, no model) used only
 by the evaluation script for comparison.
@@ -13,7 +15,8 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-from config import CHUNKS_JSON, INDEX_NPY, SCHEMES_JSON
+from config import (CENTRAL_BOOST, CHUNKS_JSON, FAQ_PENALTY, INDEX_NPY,
+                    SCHEMES_JSON)
 from embed_client import embed
 
 
@@ -23,10 +26,11 @@ class SchemeSearch:
         self.chunks = json.load(open(CHUNKS_JSON, encoding="utf-8"))
         self.vecs = np.load(INDEX_NPY)
         self.chunk_slug = np.array([c["slug"] for c in self.chunks])
+        self.is_faq = np.array([c["kind"] == "faq" for c in self.chunks])
 
     def search(self, query, k=5, level=None, state=None, tag=None):
         q = embed([query], kind="query")[0]
-        scores = self.vecs @ q
+        scores = self.vecs @ q - FAQ_PENALTY * self.is_faq
 
         allowed = None
         if level or state or tag:
@@ -47,6 +51,8 @@ class SchemeSearch:
         for slug, lst in per_scheme.items():
             lst.sort(reverse=True)
             score = lst[0][0] + (0.1 * lst[1][0] if len(lst) > 1 else 0.0)
+            if not state and self.schemes[slug]["level"] == "Central":
+                score += CENTRAL_BOOST
             ranked.append((score, slug, lst[0][1]))
         ranked.sort(reverse=True)
 
