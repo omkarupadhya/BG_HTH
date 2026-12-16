@@ -1,0 +1,16 @@
+query,language,expected,rank,got_top3
+I want a loan to start a small tailoring shop,en,pmmy,7.0,tls | sui | bis
+मुझे अपनी छोटी दुकान शुरू करने के लिए बिना गारंटी लोन चाहिए,hi,pmmy,5.0,sui | pmv | cls
+எனக்கு சொந்தமாக சிறு தொழில் தொடங்க கடன் வேண்டும்,ta,pmmy,7.0,sui | bis | scleses
+আমি একটা ছোট ব্যবসা শুরু করতে চাই তার জন্য ঋণ দরকার,bn,pmmy,5.0,sui | bis | pmv
+నేను గ్రామంలో పూరి గుడిసెలో ఉంటాను పక్కా ఇల్లు కట్టుకోవడానికి సహాయం కావాలి,te,pmay-g,4.0,pmay-u | beeraj | sui
+I want to set up a new micro enterprise and get a government subsidy on the project loan,en,pmegp,9.0,bis | sui | pmmy
+नया उद्योग लगाने के लिए लोन पर सरकारी सब्सिडी चाहिए,hi,pmegp,8.0,gbs | bis | sui
+My husband died and I need a monthly pension,en,ignwps,10.0,eps | psoap | pmkmdy
+मेरे पति की मृत्यु हो गई है मुझे हर महीने पेंशन चाहिए,hi,ignwps,,psoap | oapwb | eps
+என் கணவர் இறந்துவிட்டார் மாதந்தோறும் ஓய்வூதியம் வேண்டும்,ta,ignwps,,psoap | pmkmdy | matn
+আমার স্বামী মারা গেছেন আমি মাসিক ভাতা চাই,bn,ignwps,,nfbs | matn | pmkmdy
+I am above 60 years old and poor and need an old age pension,en,nsap-ignoaps,6.0,oaa | oapwb | oah
+मेरी उम्र 65 साल है गरीब हूँ बुढ़ापे की पेंशन चाहिए,hi,nsap-ignoaps,6.0,oaa | oapwb | oah
+माझे वय ६५ आहे मला वृद्धापकाळ पेन्शन हवी आहे,mr,nsap-ignoaps,8.0,oaa | oapwb | psoap
+I have a severe disability and need a monthly pension,en,igndps,4.0,nhis | igndpsp | psoap
