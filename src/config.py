@@ -16,7 +16,7 @@ INDEX_NPY = CACHE_DIR / "chunk_vectors.npy"
 INDEX_META = CACHE_DIR / "chunk_vectors_meta.json"
 EMBED_CACHE_DB = CACHE_DIR / "embed_cache.sqlite"
 MODEL_CALL_LOG = CACHE_DIR / "model_calls.log"
-EVAL_DIR = ROOT / "eval"
+EVAL_DIR = ROOT / "evaluation"
 
 # ---- Param 2 Embedding ----
 # Param 2 Embedding is called through the BharatGen API only (never run locally).

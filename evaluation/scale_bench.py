@@ -2,7 +2,7 @@
 
 Synthetic random unit vectors (speed and memory do not depend on content).
 ZERO API calls. Numbers depend on the machine; this run's CPU is noted in
-the output. Usage: python eval/scale_bench.py -> eval/scale_results.md
+the output. Usage: python evaluation/scale_bench.py -> evaluation/scale_results.md
 """
 import platform
 import time

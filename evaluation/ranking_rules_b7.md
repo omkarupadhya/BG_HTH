@@ -6,7 +6,7 @@ tuning set from R@5 0.95 to 0.65: with no state chosen, state versions of a sche
 
 Two deterministic changes (no model):
 1. If the question names a state ("in UP", "राजस्थान में", "ગુજરાતમાં"), use it as the
-   state filter (src/state_detect.py, a word list in 9 scripts). Only explicit names
+   state filter (src/state_detect.py, a word list in 10 scripts). Only explicit names
    count; the language of the question is never used to guess the state.
 2. CENTRAL_BOOST 0.02 -> 0.08 when no state is chosen or named.
 

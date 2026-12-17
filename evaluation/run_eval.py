@@ -1,12 +1,14 @@
-"""Evaluate retrieval quality on eval/queries.csv.
+"""Evaluate retrieval quality on evaluation/queries.csv.
 
-Usage: python eval/run_eval.py                      # tuning set -> results.md
-       python eval/run_eval.py queries_heldout.csv  # held-out set -> results_heldout.md
+Usage: python evaluation/run_eval.py                      # tuning set -> results.md
+       python evaluation/run_eval.py queries_heldout.csv  # held-out set -> results_heldout.md
 Columns in the csv: query, language, expected_slug, note
 expected_slug may list several correct answers separated by "|"; the best rank counts.
 Metrics: Recall@1, Recall@3, Recall@5, MRR@10, per language and overall,
 for Param 2 Embedding search vs a BM25 keyword baseline (no model).
-Writes eval/results.md (paste into README) and eval/failures.csv.
+Writes evaluation/results*.md (summary table), evaluation/outputs*.csv (EVERY query:
+what the product returned, top 5, and the rank of the right answer) and
+evaluation/failures*.csv (queries whose answer was not in the top 3).
 """
 import sys
 from pathlib import Path
@@ -50,12 +52,21 @@ def main():
     from embed_client import embed  # noqa: E402
     embed(list(df["query"]), kind="query", show_progress=True)
 
-    rows, fails = [], []
+    rows, fails, outputs = [], [], []
     for _, q in df.iterrows():
         s_ranked = [r["slug"] for r in sem.search(q.query, k=10)]
+        detected = sem.last_detected_state
         b_ranked = bm.search(q.query, k=10)
         rs, rb = rank_of(q.expected_slug, s_ranked), rank_of(q.expected_slug, b_ranked)
         rows.append({"language": q.language, "sem": rs, "bm25": rb})
+        outputs.append({
+            "query": q.query, "language": q.language, "expected": q.expected_slug,
+            "expected_title": " | ".join(sem.schemes[e]["title"] for e in q.expected_slug.split("|")
+                                         if e in sem.schemes),
+            "param2_rank": rs, "bm25_rank": rb, "state_from_question": detected or "",
+            "param2_top5": " || ".join(f"{sl}: {sem.schemes[sl]['title']}" for sl in s_ranked[:5]),
+            "bm25_top5": " || ".join(f"{sl}: {sem.schemes[sl]['title']}" for sl in b_ranked[:5]),
+        })
         if not rs or rs > 3:
             fails.append({"query": q.query, "language": q.language,
                           "expected": q.expected_slug, "rank": rs,
@@ -79,7 +90,9 @@ def main():
     print(out)
     (EVAL_DIR / f"results{suffix}.md").write_text(out + "\n", encoding="utf-8")
     pd.DataFrame(fails).to_csv(EVAL_DIR / f"failures{suffix}.csv", index=False)
-    print(f"\n{len(fails)} queries not in top 3 -> eval/failures{suffix}.csv")
+    pd.DataFrame(outputs).to_csv(EVAL_DIR / f"outputs{suffix}.csv", index=False,
+                                 encoding="utf-8-sig")  # utf-8-sig: opens correctly in Excel
+    print(f"\n{len(fails)} queries not in top 3 -> evaluation/failures{suffix}.csv")
 
 
 if __name__ == "__main__":

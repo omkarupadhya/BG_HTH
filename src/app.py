@@ -4,7 +4,7 @@ Run: streamlit run src/app.py
 The only AI model used: Param 2 Embedding (via embed_client.embed).
 
 Live mode (PARAM_API_KEY set): any question is embedded through the BharatGen API.
-Offline mode (no key, e.g. a fresh clone, or after the API closed): the ~180
+Offline mode (no key, e.g. a fresh clone, or after the API closed): the 177
 ready-made questions whose vectors are committed in data/cache still work.
 """
 import difflib

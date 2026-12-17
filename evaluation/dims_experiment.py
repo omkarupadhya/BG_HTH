@@ -5,7 +5,7 @@ Embedding). Smaller sizes are made by keeping the first d dimensions and
 re-normalising (the model card says Param 2 vectors can be cut this way);
 quantisation is applied to the chunk vectors only.
 
-Usage: python eval/dims_experiment.py   -> eval/dims_results.md
+Usage: python evaluation/dims_experiment.py   -> evaluation/dims_results.md
 """
 import sys
 import time

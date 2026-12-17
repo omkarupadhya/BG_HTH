@@ -1,7 +1,7 @@
 """Embed every ready-made query ONCE, so the app works without the API.
 
 Run before the BharatGen API closes (17 Dec, 9 pm):  python src/precompute_queries.py
-Embeds: data/demo_queries.csv + eval/queries.csv + eval/queries_heldout.csv,
+Embeds: data/demo_queries.csv + evaluation/queries.csv + evaluation/queries_heldout.csv,
 in batches, with Param 2 Embedding (kind="query"). Vectors go into
 data/cache/embed_cache.sqlite (commit it). Already-cached queries cost nothing.
 """
