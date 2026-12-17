@@ -19,9 +19,7 @@ MODEL_CALL_LOG = CACHE_DIR / "model_calls.log"
 EVAL_DIR = ROOT / "eval"
 
 # ---- Param 2 Embedding ----
-# EMBED_BACKEND: "api" (BharatGen hosted API, until 17 Dec 6 pm) or
-#                "local" (bharatgenai/Param2-Embedding-1.4B from Hugging Face).
-EMBED_BACKEND = os.getenv("EMBED_BACKEND", "api").lower()
+# Param 2 Embedding is called through the BharatGen API only (never run locally).
 # Same model either way. 2048 dims can be cut to 1024/512/256 with little loss
 # (model card). Use the SAME value for index and queries.
 EMBED_DIM = int(os.getenv("EMBED_DIM", "1024"))
@@ -30,14 +28,10 @@ QUERY_INSTRUCTION = os.getenv("QUERY_INSTRUCTION", "Retrieve text based on user 
 
 PARAM_API_URL = os.getenv("PARAM_API_URL", "")
 PARAM_API_KEY = os.getenv("PARAM_API_KEY", "")
-PARAM_MODEL = os.getenv("PARAM_MODEL", "bharatgenai/Param2-Embedding-1.4B")
+PARAM_MODEL = os.getenv("PARAM_MODEL", "param2-embedding")
 PARAM_BATCH = int(os.getenv("PARAM_BATCH", "32"))
 # Set to 0 only if the API rejects the "instruction"/"dimensions" fields (HTTP 400).
 API_SEND_EXTRAS = os.getenv("API_SEND_EXTRAS", "1") == "1"
-
-LOCAL_MODEL_ID = os.getenv("LOCAL_MODEL_ID", "bharatgenai/Param2-Embedding-1.4B")
-LOCAL_BATCH = int(os.getenv("LOCAL_BATCH", "8"))
-LOCAL_MAX_LEN = int(os.getenv("LOCAL_MAX_LEN", "512"))  # tokens; chunks are short
 
 # Leave empty: the model uses the instruction mechanism above, not text prefixes.
 QUERY_PREFIX = os.getenv("QUERY_PREFIX", "")

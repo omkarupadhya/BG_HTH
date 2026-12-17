@@ -1,12 +1,30 @@
 query,language,expected,rank,got_top3
-I want a loan to start a small tailoring shop,en,pmmy,4,sui | tls | bis
-I want to set up a new micro enterprise and get a government subsidy on the project loan,en,pmegp,5,sui | bis | pmmy
-नया उद्योग लगाने के लिए लोन पर सरकारी सब्सिडी चाहिए,hi,pmegp,4,bis | sui | gbs
-நான் அரசுப் பள்ளியில் படித்த மாணவி கல்லூரி படிப்புக்கு மாதம் பண உதவி வேண்டும்,ta,pudhumai-penn-scheme,5,mvpy | csss-cus | cmss
-My husband died and I need a monthly pension,en,ignwps,6,eps | psoap | pmkmdy
-मेरे पति की मृत्यु हो गई है मुझे हर महीने पेंशन चाहिए,hi,ignwps,8,psoap | eps | pmkmdy
-என் கணவர் இறந்துவிட்டார் மாதந்தோறும் ஓய்வூதியம் வேண்டும்,ta,ignwps,9,matn | pmkmdy | nfbs
-আমার স্বামী মারা গেছেন আমি মাসিক ভাতা চাই,bn,ignwps,5,matn | nfbs | pmkmdy
-I am above 60 years old and poor and need an old age pension,en,nsap-ignoaps,5,oaa | oah | psoap
-मेरी उम्र 65 साल है गरीब हूँ बुढ़ापे की पेंशन चाहिए,hi,nsap-ignoaps,4,oaa | oapwb | oah
-माझे वय ६५ आहे मला वृद्धापकाळ पेन्शन हवी आहे,mr,nsap-ignoaps,5,oaa | psoap | apy
+I own a small piece of farmland and need yearly cash support for seeds and fertiliser,en,pm-kisan,4.0,rad | fsf | pofs
+मेरे पास थोड़ी खेती की ज़मीन है और बीज खाद के लिए हर साल पैसे की मदद चाहिए,hi,pm-kisan,6.0,pofs | smsopm | fsf
+माझ्याकडे थोडी शेतजमीन आहे आणि बियाणे खतासाठी दरवर्षी पैशांची मदत हवी आहे,mr,pm-kisan,6.0,fsf | pofs | rad
+எனக்கு கொஞ்சம் விவசாய நிலம் உள்ளது விதை உரத்திற்கு ஆண்டுதோறும் பண உதவி வேண்டும்,ta,pm-kisan,4.0,rad | pofs | fsf
+I want a loan to start a small tailoring shop,en,pmmy,,ssboscbpbs | gmmacl-ds | sui
+मुझे अपनी छोटी दुकान शुरू करने के लिए बिना गारंटी लोन चाहिए,hi,pmmy,9.0,dlbe | cgss | ssboscbpbs
+எனக்கு சொந்தமாக சிறு தொழில் தொடங்க கடன் வேண்டும்,ta,pmmy,10.0,sui | cgss | dlbe
+আমি একটা ছোট ব্যবসা শুরু করতে চাই তার জন্য ঋণ দরকার,bn,pmmy,7.0,sui | dlbe | cgss
+I live in a village in a kutcha house and want help to build a pucca house,en,pmay-g,,bpgy | pgy | nspgy
+मैं गाँव में कच्चे घर में रहता हूँ पक्का घर बनाने के लिए सरकारी मदद चाहिए,hi,pmay-g,10.0,pm-janman | cmhap | agy
+నేను గ్రామంలో పూరి గుడిసెలో ఉంటాను పక్కా ఇల్లు కట్టుకోవడానికి సహాయం కావాలి,te,pmay-g,,pm-janman | bpgy | pgy
+I am pregnant with my first child and want cash support from the government,en,pmmvy,5.0,gfapscplw | psy | admptpfdap
+मी गरोदर आहे पहिल्या बाळासाठी सरकारकडून काही मदत मिळेल का,mr,pmmvy,4.0,admptpfdap | jsy1 | psy
+I want to set up a new micro enterprise and get a government subsidy on the project loan,en,pmegp,,needs | sui | bauuyisss
+नया उद्योग लगाने के लिए लोन पर सरकारी सब्सिडी चाहिए,hi,pmegp,,ata-mesifa-cii | spce-mesifa-cii | gs-mesifai
+நான் அரசுப் பள்ளியில் படித்த மாணவி கல்லூரி படிப்புக்கு மாதம் பண உதவி வேண்டும்,ta,pudhumai-penn-scheme,,ehstgs | pmatcs | mvpy
+My husband died and I need a monthly pension,en,ignwps,,eps | ptupiwoa50yaa | ddwps
+मेरे पति की मृत्यु हो गई है मुझे हर महीने पेंशन चाहिए,hi,ignwps,,psdp | ptwadwc | psoap
+என் கணவர் இறந்துவிட்டார் மாதந்தோறும் ஓய்வூதியம் வேண்டும்,ta,ignwps,,matn | ptwadwc | ddwps
+আমার স্বামী মারা গেছেন আমি মাসিক ভাতা চাই,bn,ignwps,,mmpyu | matn | fsdcwdw
+I am above 60 years old and poor and need an old age pension,en,nsap-ignoaps,7.0,oadp | oaa | ops
+मेरी उम्र 65 साल है गरीब हूँ बुढ़ापे की पेंशन चाहिए,hi,nsap-ignoaps,6.0,oaa | oadp | ops
+माझे वय ६५ आहे मला वृद्धापकाळ पेन्शन हवी आहे,mr,nsap-ignoaps,,oaa | ops | psoap
+I have a severe disability and need a monthly pension,en,igndps,,sdp | dpps | sara
+मैं ठेले पर सब्ज़ी बेचता हूँ थोड़ा सा लोन चाहिए,hi,pm-svanidhi,4.0,fsf | cmrpvls | eomi
+હું લારી પર શાકભાજી વેચું છું મને નાની લોન જોઈએ છે,gu,pm-svanidhi,5.0,ssboscbpbs | eomi | fsf
+I work in the unorganised sector and want a guaranteed pension after 60,en,apy,5.0,pbbwc60y | eps | gpabocwwb
+I am a carpenter and want skill training and a toolkit,en,pmv,,sdtk | cvy-sumcy | mmssy
+मैं बढ़ई हूँ मुझे औज़ार और ट्रेनिंग चाहिए,hi,pmv,,sdtk | sdtrj | sdtm

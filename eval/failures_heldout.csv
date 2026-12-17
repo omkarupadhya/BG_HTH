@@ -1,0 +1,5 @@
+query,language,expected,rank,got_top3
+यूपी में परिवार के कमाने वाले की मृत्यु होने पर आर्थिक मदद,hi,nfbsup,4.0,nfbs | tdfbs | cmfbs
+શ્રમિક પરિવારની દીકરીના લગ્ન માટે સહાય,gu,mas-glwb,10.0,maddapp-i | famdpwog | matn
+ಚರ್ಮ ಕುಶಲಕರ್ಮಿಗಳಿಗೆ ಸಹಾಯ ಯೋಜನೆ,kn,cs,4.0,sdtk | gtpasjliu | bbsy
+वसतिगृहात राहणाऱ्या विद्यार्थ्यांसाठी निर्वाह भत्ता,mr,drpdhma,,scbshas | bhsstg | pmatcs

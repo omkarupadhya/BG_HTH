@@ -1,12 +1,11 @@
 """The ONLY place in the product that runs an AI model: Param 2 Embedding
-(bharatgenai/Param2-Embedding-1.4B), either through the BharatGen API or
-loaded locally from Hugging Face. Same model, same vectors, either way.
+(bharatgenai/Param2-Embedding-1.4B), called ONLY through the BharatGen API
+(OpenAI-style /v1/embeddings). The model is never run locally.
 
 - embed(texts, kind) returns L2-normalised float32 vectors, shape (n, EMBED_DIM).
 - Queries get the instruction "Retrieve text based on user query." and
   documents get none, as the model card says.
-- Every vector is cached in SQLite (shared by both backends), so each text is
-  embedded once and the demo keeps working without the API.
+- Every vector is cached in SQLite, so each text is embedded once and the demo keeps working without the API.
 - Every model call is appended to data/cache/model_calls.log (for the README).
 """
 import hashlib
@@ -17,9 +16,8 @@ from datetime import datetime
 import numpy as np
 import requests
 
-from config import (API_SEND_EXTRAS, DEV_FAKE_EMBED, DOC_PREFIX, EMBED_BACKEND,
-                    EMBED_CACHE_DB, EMBED_DIM, LOCAL_BATCH, LOCAL_MAX_LEN,
-                    LOCAL_MODEL_ID, MODEL_CALL_LOG, PARAM_API_KEY, PARAM_API_URL,
+from config import (API_SEND_EXTRAS, DEV_FAKE_EMBED, DOC_PREFIX, EMBED_CACHE_DB,
+                    EMBED_DIM, MODEL_CALL_LOG, PARAM_API_KEY, PARAM_API_URL,
                     PARAM_BATCH, PARAM_MODEL, QUERY_INSTRUCTION, QUERY_PREFIX)
 
 _FAKE_DIM = 512
@@ -29,8 +27,7 @@ _FAKE_DIM = 512
 def _call_api(texts, kind):
     """One batch to the hosted Param 2 Embedding API (OpenAI-style /v1/embeddings)."""
     if not PARAM_API_URL or not PARAM_API_KEY:
-        raise RuntimeError("PARAM_API_URL / PARAM_API_KEY missing in .env "
-                           "(or set EMBED_BACKEND=local).")
+        raise RuntimeError("PARAM_API_URL / PARAM_API_KEY missing in .env.")
     headers = {"Authorization": f"Bearer {PARAM_API_KEY}",
                "Content-Type": "application/json"}
     payload = {"model": PARAM_MODEL, "input": texts}
@@ -55,48 +52,15 @@ def _call_api(texts, kind):
             vecs = data["embeddings"]
         else:
             vecs = data
-        _log_call("api", kind, len(texts))
+        _log_call(kind, len(texts))
         return vecs
     raise RuntimeError("Param 2 Embedding API kept failing after retries")
 
 
-# ---------------------------------------------------------------- local backend
-_local = None
-
-
-def _local_model():
-    global _local
-    if _local is None:
-        import torch
-        from transformers import AutoModel, AutoTokenizer
-        device = "cuda" if torch.cuda.is_available() else "cpu"
-        dtype = torch.bfloat16 if device == "cuda" else torch.float32
-        print(f"Loading {LOCAL_MODEL_ID} on {device} (first time downloads ~3 GB)...")
-        tok = AutoTokenizer.from_pretrained(LOCAL_MODEL_ID, trust_remote_code=True)
-        model = AutoModel.from_pretrained(LOCAL_MODEL_ID, trust_remote_code=True,
-                                          dtype=dtype).to(device).eval()
-        _local = (tok, model)
-    return _local
-
-
-def _call_local(texts, kind):
-    import torch
-    tok, model = _local_model()
-    kwargs = {"dimensions": EMBED_DIM, "max_length": LOCAL_MAX_LEN}
-    if kind == "query":
-        kwargs["instruction"] = QUERY_INSTRUCTION
-    with torch.inference_mode():
-        v = model.encode(texts, tok, **kwargs)
-    if hasattr(v, "detach"):
-        v = v.detach().float().cpu().numpy()
-    _log_call("local", kind, len(texts))
-    return v
-
-
-def _log_call(backend, kind, n):
+def _log_call(kind, n):
     with open(MODEL_CALL_LOG, "a", encoding="utf-8") as f:
         f.write(f"{datetime.now().isoformat(timespec='seconds')}\t"
-                f"Param 2 Embedding ({backend})\t{kind}\t{n} texts\n")
+                f"Param 2 Embedding (api)\t{kind}\t{n} texts\n")
 
 
 # ---------------------------------------------------------------- dev fake
@@ -119,7 +83,6 @@ def _db():
 
 
 def _key(text, kind):
-    # Same key for API and local: same model, same dims -> interchangeable vectors.
     model = "FAKE" if DEV_FAKE_EMBED else f"param2-embedding-1.4b-d{EMBED_DIM}"
     return hashlib.sha1(f"{model}|{kind}|{text}".encode("utf-8")).hexdigest()
 
@@ -154,8 +117,6 @@ def embed(texts, kind="document", show_progress=False):
 
     if DEV_FAKE_EMBED:
         call, bs = (lambda b, k: _fake_embed(b)), 64
-    elif EMBED_BACKEND == "local":
-        call, bs = _call_local, LOCAL_BATCH
     else:
         call, bs = _call_api, PARAM_BATCH
 
@@ -181,7 +142,7 @@ if __name__ == "__main__":
                   "எனக்கு விவசாயத்திற்கு ஆண்டுதோறும் பண உதவி வேண்டும்",
                   "Free coaching for students preparing for JEE and NEET."], kind="document")
     s = (docs @ qs[0]).round(3)
-    print("backend:", "FAKE" if DEV_FAKE_EMBED else EMBED_BACKEND, "| dim:", qs.shape[1])
+    print("backend:", "FAKE" if DEV_FAKE_EMBED else "api", "| dim:", qs.shape[1])
     print("Hindi farmer query vs English farmer doc :", s[0])
     print("Hindi farmer query vs Tamil farmer text  :", s[1])
     print("Hindi farmer query vs English coaching doc:", s[2], "(should be lowest)")

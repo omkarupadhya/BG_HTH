@@ -1,7 +1,9 @@
 """Evaluate retrieval quality on eval/queries.csv.
 
-Usage: python eval/run_eval.py
-Columns in queries.csv: query, language, expected_slug, note
+Usage: python eval/run_eval.py                      # tuning set -> results.md
+       python eval/run_eval.py queries_heldout.csv  # held-out set -> results_heldout.md
+Columns in the csv: query, language, expected_slug, note
+expected_slug may list several correct answers separated by "|"; the best rank counts.
 Metrics: Recall@1, Recall@3, Recall@5, MRR@10, per language and overall,
 for Param 2 Embedding search vs a BM25 keyword baseline (no model).
 Writes eval/results.md (paste into README) and eval/failures.csv.
@@ -17,7 +19,8 @@ from search import BM25Search, SchemeSearch  # noqa: E402
 
 
 def rank_of(expected, ranked):
-    return ranked.index(expected) + 1 if expected in ranked else None
+    ranks = [ranked.index(e) + 1 for e in expected.split("|") if e in ranked]
+    return min(ranks) if ranks else None
 
 
 def metrics(ranks):
@@ -32,13 +35,20 @@ def metrics(ranks):
 
 
 def main():
-    df = pd.read_csv(EVAL_DIR / "queries.csv")
+    qfile = sys.argv[1] if len(sys.argv) > 1 else "queries.csv"
+    suffix = "" if qfile == "queries.csv" else "_" + Path(qfile).stem.replace("queries_", "")
+    df = pd.read_csv(EVAL_DIR / qfile)
     sem, bm = SchemeSearch(), BM25Search()
     known = set(sem.schemes)
-    missing = df[~df.expected_slug.isin(known)]
-    if len(missing):
-        print("WARNING: expected_slug not in dataset, skipped:", list(missing.expected_slug))
-    df = df[df.expected_slug.isin(known)].reset_index(drop=True)
+    ok = df.expected_slug.apply(lambda v: any(e in known for e in v.split("|")))
+    if (~ok).any():
+        print("WARNING: expected_slug not in dataset, skipped:", list(df[~ok].expected_slug))
+    df = df[ok].reset_index(drop=True)
+
+    # Embed all queries in batches first (much faster than one call per query;
+    # every vector lands in the cache, so later runs make zero API calls).
+    from embed_client import embed  # noqa: E402
+    embed(list(df["query"]), kind="query", show_progress=True)
 
     rows, fails = [], []
     for _, q in df.iterrows():
@@ -67,9 +77,9 @@ def main():
                          f"{m['R@3']:.2f} | {m['R@5']:.2f} | {m['MRR@10']:.2f} |")
     out = "\n".join(lines)
     print(out)
-    (EVAL_DIR / "results.md").write_text(out + "\n", encoding="utf-8")
-    pd.DataFrame(fails).to_csv(EVAL_DIR / "failures.csv", index=False)
-    print(f"\n{len(fails)} queries not in top 3 -> eval/failures.csv")
+    (EVAL_DIR / f"results{suffix}.md").write_text(out + "\n", encoding="utf-8")
+    pd.DataFrame(fails).to_csv(EVAL_DIR / f"failures{suffix}.csv", index=False)
+    print(f"\n{len(fails)} queries not in top 3 -> eval/failures{suffix}.csv")
 
 
 if __name__ == "__main__":
