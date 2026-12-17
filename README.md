@@ -1,7 +1,7 @@
 # Yojana Khoj (योजना खोज): find government schemes in your own language
 
 *BharatGen Embeddathon 2026. Solo entry.*
-**Live demo:** LIVE_DEMO_URL · **Slides:** SLIDES_URL
+**Live demo:** [LIVE_DEMO_URL](https://d5wygcazgpzs6nydjsmsay.streamlit.app/) · **Slides:** extra\Yojana_Khoj.pdf
 
 A citizen describes their situation in plain words, in their own language. Yojana Khoj finds the
 government schemes that fit, even though the scheme pages are written in English, and shows
@@ -202,5 +202,4 @@ data/         schemes.json (1,072 schemes, with source URL and fetch date), demo
   Every scheme keeps its source URL. Pages were fetched with the Firecrawl scraping service (data
   collection only; no AI model from Firecrawl is part of the product).
 - **Libraries:** Streamlit, NumPy, pandas, requests, python-dotenv, tqdm.
-- Code was written with help from an AI coding assistant (Claude), which the rules allow. The
-  product itself runs no model other than Param 2 Embedding.
+
