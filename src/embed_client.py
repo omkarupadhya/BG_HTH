@@ -17,10 +17,14 @@ import numpy as np
 import requests
 
 from config import (API_SEND_EXTRAS, DEV_FAKE_EMBED, DOC_PREFIX, EMBED_CACHE_DB,
-                    EMBED_DIM, MODEL_CALL_LOG, PARAM_API_KEY, PARAM_API_URL,
+                    EMBED_DIM, MODEL_CALL_LOG, OFFLINE_MODE, PARAM_API_KEY, PARAM_API_URL,
                     PARAM_BATCH, PARAM_MODEL, QUERY_INSTRUCTION, QUERY_PREFIX)
 
 _FAKE_DIM = 512
+
+
+class NotCachedError(RuntimeError):
+    """Offline mode (no API key, or the API has ended) and this text has no cached vector."""
 
 
 # ---------------------------------------------------------------- API backend
@@ -37,7 +41,13 @@ def _call_api(texts, kind):
             payload["instruction"] = QUERY_INSTRUCTION
 
     for attempt in range(6):
-        r = requests.post(PARAM_API_URL, headers=headers, json=payload, timeout=90)
+        try:
+            r = requests.post(PARAM_API_URL, headers=headers, json=payload, timeout=90)
+        except requests.RequestException as e:  # network down / API switched off
+            if attempt >= 2:  # fail fast so the app can switch to offline mode
+                raise NotCachedError(f"Param 2 Embedding API unreachable: {e}") from e
+            time.sleep(2 ** attempt)
+            continue
         if r.status_code in (429, 500, 502, 503, 504):
             wait = 2 ** attempt
             print(f"  API {r.status_code}, retrying in {wait}s")
@@ -95,6 +105,20 @@ def _normalise(m):
 
 
 # ---------------------------------------------------------------- public
+def is_cached(texts, kind="query"):
+    """List of booleans: does each text already have a cached vector? (no API call)"""
+    prefix = QUERY_PREFIX if kind == "query" else DOC_PREFIX
+    keys = [_key(prefix + (t or "").strip(), kind) for t in texts]
+    con = _db()
+    have = set()
+    for i in range(0, len(keys), 500):
+        part = keys[i:i + 500]
+        q = f"SELECT k FROM emb WHERE k IN ({','.join('?' * len(part))})"
+        have.update(k for (k,) in con.execute(q, part))
+    con.close()
+    return [k in have for k in keys]
+
+
 def embed(texts, kind="document", show_progress=False):
     """kind is 'query' or 'document'. Returns normalised (n, dim) float32."""
     prefix = QUERY_PREFIX if kind == "query" else DOC_PREFIX
@@ -115,6 +139,10 @@ def embed(texts, kind="document", show_progress=False):
             seen.add(k)
             todo.append(i)
 
+    if todo and OFFLINE_MODE and not DEV_FAKE_EMBED:
+        con.close()
+        raise NotCachedError(f"{len(todo)} text(s) not in the cache and the API is off "
+                             "(no PARAM_API_KEY, or OFFLINE_MODE=1).")
     if DEV_FAKE_EMBED:
         call, bs = (lambda b, k: _fake_embed(b)), 64
     else:

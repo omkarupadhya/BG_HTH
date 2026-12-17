@@ -37,10 +37,17 @@ API_SEND_EXTRAS = os.getenv("API_SEND_EXTRAS", "1") == "1"
 QUERY_PREFIX = os.getenv("QUERY_PREFIX", "")
 DOC_PREFIX = os.getenv("DOC_PREFIX", "")
 
+# Offline mode: never call the API; only queries whose vectors are already in
+# data/cache/embed_cache.sqlite can be searched. Switched on automatically when
+# PARAM_API_KEY is empty (e.g. a fresh clone: the key is never committed).
+OFFLINE_MODE = os.getenv("OFFLINE_MODE", "0") == "1" or not PARAM_API_KEY
+
 # DEV ONLY: character n-gram hashing instead of the API, so the pipeline can be
 # tested before the key arrives. It is not an AI model, but it is also useless
 # across languages. MUST be 0 for the submission.
 DEV_FAKE_EMBED = os.getenv("DEV_FAKE_EMBED", "0") == "1"
+
+DEMO_QUERIES_CSV = DATA_DIR / "demo_queries.csv"
 
 CHUNK_MAX_CHARS = 1500
 

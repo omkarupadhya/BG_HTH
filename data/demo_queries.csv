@@ -1,0 +1,68 @@
+query,language,topic,example
+"मेरे पति की मृत्यु हो गई है, घर चलाने के लिए मदद चाहिए",hi,widow,1
+I am a small farmer and need money every year for seeds and fertiliser,en,farmer,1
+எனக்கு சொந்தமாக சிறு தொழில் தொடங்க கடன் வேண்டும்,ta,business loan,1
+"मी गरोदर आहे, मला सरकारकडून काही मदत मिळेल का?",mr,pregnancy,1
+"আমি একজন ছাত্রী, কলেজের পড়ার খরচের জন্য বৃত্তি চাই",bn,scholarship,1
+I sell vegetables on a cart and need a small loan,en,street vendor,1
+My father is 70 and has no income. Is there a pension for him?,en,old age,0
+मेरे पिताजी 70 साल के हैं और उनकी कोई आमदनी नहीं है,hi,old age,0
+I am a widow with two children and no job,en,widow,0
+I lost my job and want free training to learn a new skill,en,skills,0
+मुझे नौकरी के लिए मुफ्त में कोई हुनर सीखना है,hi,skills,0
+I want to start a small tailoring business from home,en,business,0
+घर पर सिलाई का काम शुरू करने के लिए मदद,hi,business,0
+I need a free gas connection for cooking,en,lpg,0
+खाना बनाने के लिए मुफ्त गैस कनेक्शन चाहिए,hi,lpg,0
+Our family has no pucca house. Can we get help to build one?,en,housing,0
+"हमारे पास पक्का घर नहीं है, घर बनाने के लिए सहायता",hi,housing,0
+My son has a disability and needs a wheelchair,en,disability,0
+"मेरा बेटा विकलांग है, उसके लिए सहायता योजना",hi,disability,0
+I need health insurance for my family for hospital treatment,en,health,0
+अस्पताल में इलाज के लिए मुफ्त स्वास्थ्य बीमा,hi,health,0
+Where can I buy cheap medicines?,en,medicine,0
+I want to open a bank account with zero balance,en,banking,0
+I am a girl in class 11 and need a scholarship,en,scholarship,0
+"मैं अनुसूचित जाति की छात्रा हूँ, पढ़ाई के लिए छात्रवृत्ति चाहिए",hi,scholarship,0
+I want to set up a solar pump on my farm,en,farmer,0
+"मेरी फसल खराब हो गई, बीमा कैसे मिलेगा",hi,crop insurance,0
+I am a construction worker. What benefits can I get?,en,labour,0
+"मैं मजदूर हूँ, मेरे लिए कौन सी योजनाएँ हैं",hi,labour,0
+I work in the unorganised sector and want a pension when I am old,en,pension,0
+I want to save money every month for my daughter's future,en,girl child,0
+बेटी की शादी के लिए सरकारी मदद,hi,marriage,0
+I am a fisherman and need help to buy a boat and nets,en,fisheries,0
+I want to start a dairy with two cows,en,dairy,0
+मुझे गाय पालन के लिए लोन चाहिए,hi,dairy,0
+I have a startup idea and need seed funding,en,startup,0
+I am a woman entrepreneur and need a business loan,en,women business,0
+Free coaching for competitive exams,en,coaching,0
+My husband died in an accident. Is there compensation?,en,accident,0
+I need money for my child's heart surgery,en,health,0
+Mujhe kheti ke liye har saal paise ki madad chahiye,hinglish,farmer,0
+"Mera ghar kaccha hai, pakka ghar banane ke liye yojana",hinglish,housing,0
+"Main street vendor hoon, mujhe chhota loan chahiye",hinglish,street vendor,0
+"எனக்கு வயது 65, ஓய்வூதியம் வேண்டும்",ta,old age,0
+என் மகளின் படிப்புக்கு உதவித்தொகை வேண்டும்,ta,scholarship,0
+விவசாயிகளுக்கு பயிர் காப்பீடு,ta,crop insurance,0
+నాకు ఇల్లు కట్టుకోవడానికి సహాయం కావాలి,te,housing,0
+"నేను రైతును, పంట కోసం డబ్బు సహాయం కావాలి",te,farmer,0
+వికలాంగులకు పెన్షన్,te,disability,0
+"আমার স্বামী মারা গেছেন, সংসার চালাতে সাহায্য চাই",bn,widow,0
+বয়স্কদের জন্য পেনশন,bn,old age,0
+ছোট ব্যবসা শুরু করার জন্য ঋণ,bn,business loan,0
+माझ्या वडिलांना वृद्धापकाळ पेन्शन हवी आहे,mr,old age,0
+शेतकऱ्यांसाठी पीक विमा योजना,mr,crop insurance,0
+मला व्यवसाय सुरू करण्यासाठी कर्ज हवे आहे,mr,business loan,0
+ખેડૂતો માટે સરકારી સહાય,gu,farmer,0
+વિદ્યાર્થીઓ માટે શિષ્યવૃત્તિ,gu,scholarship,0
+વૃદ્ધો માટે પેન્શન યોજના,gu,old age,0
+ರೈತರಿಗೆ ಆರ್ಥಿಕ ಸಹಾಯ,kn,farmer,0
+ವಿದ್ಯಾರ್ಥಿನಿಯರಿಗೆ ವಿದ್ಯಾರ್ಥಿವೇತನ,kn,scholarship,0
+ಮನೆ ಕಟ್ಟಲು ಸಹಾಯ,kn,housing,0
+കർഷകർക്ക് സാമ്പത്തിക സഹായം,ml,farmer,0
+വിദ്യാർത്ഥികൾക്ക് സ്കോളർഷിപ്പ്,ml,scholarship,0
+വിധവകൾക്ക് പെൻഷൻ,ml,widow,0
+ਕਿਸਾਨਾਂ ਲਈ ਸਰਕਾਰੀ ਮਦਦ,pa,farmer,0
+ਬਜ਼ੁਰਗਾਂ ਲਈ ਪੈਨਸ਼ਨ,pa,old age,0
+ਕੁੜੀਆਂ ਦੀ ਪੜ੍ਹਾਈ ਲਈ ਵਜ਼ੀਫ਼ਾ,pa,scholarship,0
