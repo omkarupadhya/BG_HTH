@@ -1,10 +1,11 @@
 query,language,topic,example
-"मेरे पति की मृत्यु हो गई है, घर चलाने के लिए मदद चाहिए",hi,widow,1
 I am a small farmer and need money every year for seeds and fertiliser,en,farmer,1
 எனக்கு சொந்தமாக சிறு தொழில் தொடங்க கடன் வேண்டும்,ta,business loan,1
 "मी गरोदर आहे, मला सरकारकडून काही मदत मिळेल का?",mr,pregnancy,1
 "আমি একজন ছাত্রী, কলেজের পড়ার খরচের জন্য বৃত্তি চাই",bn,scholarship,1
 I sell vegetables on a cart and need a small loan,en,street vendor,1
+"मेरी फसल खराब हो गई, बीमा कैसे मिलेगा",hi,crop insurance,1
+"मेरे पति की मृत्यु हो गई है, घर चलाने के लिए मदद चाहिए",hi,widow,0
 My father is 70 and has no income. Is there a pension for him?,en,old age,0
 मेरे पिताजी 70 साल के हैं और उनकी कोई आमदनी नहीं है,hi,old age,0
 I am a widow with two children and no job,en,widow,0
@@ -25,7 +26,6 @@ I want to open a bank account with zero balance,en,banking,0
 I am a girl in class 11 and need a scholarship,en,scholarship,0
 "मैं अनुसूचित जाति की छात्रा हूँ, पढ़ाई के लिए छात्रवृत्ति चाहिए",hi,scholarship,0
 I want to set up a solar pump on my farm,en,farmer,0
-"मेरी फसल खराब हो गई, बीमा कैसे मिलेगा",hi,crop insurance,0
 I am a construction worker. What benefits can I get?,en,labour,0
 "मैं मजदूर हूँ, मेरे लिए कौन सी योजनाएँ हैं",hi,labour,0
 I work in the unorganised sector and want a pension when I am old,en,pension,0

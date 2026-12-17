@@ -46,6 +46,8 @@ UI = {
                      "17 Dec 2026 at 9 pm). Try a similar ready-made question:",
         "spinner": "Searching with Param 2 Embedding…",
         "benefits": "Benefits", "results_for": "Results for",
+        "detected": "State found in your question: {}. Showing central schemes and "
+                    "schemes of {} (choose another state in the sidebar to change).",
     },
     "हिन्दी": {
         "title": "अपने लिए सरकारी योजनाएँ खोजें",
@@ -67,6 +69,8 @@ UI = {
                      "मिलता-जुलता तैयार सवाल आज़माएँ:",
         "spinner": "Param 2 Embedding से खोज हो रही है…",
         "benefits": "लाभ", "results_for": "इसके नतीजे",
+        "detected": "आपके सवाल में राज्य मिला: {}। केंद्र की योजनाएँ और {} की योजनाएँ "
+                    "दिखाई जा रही हैं (बदलने के लिए साइडबार में राज्य चुनें)।",
     },
 }
 
@@ -168,6 +172,9 @@ if run:
                                     level=None if level == t["any"] else level,
                                     state=None if state == t["any"] else state)
         st.markdown(f"**{t['results_for']}:** {query}")
+        if engine.last_detected_state:
+            st.info("📍 " + t["detected"].format(engine.last_detected_state,
+                                                engine.last_detected_state))
         show_results(results)
     except Exception as e:  # NotCachedError, or the API is unreachable / switched off
         if not isinstance(e, NotCachedError):

@@ -1,8 +1,10 @@
 """Semantic scheme search: embed the query, cosine against chunks, group by scheme.
 
 Scheme score = best chunk score + 0.1 * second best (rewards schemes that match
-in more than one section). Two fixed rules (see config.py): FAQ chunks get a
-small penalty, and Central schemes a small boost when no state is chosen.
+in more than one section). Fixed rules (see config.py): FAQ chunks get a small
+penalty, and Central schemes a small boost when no state is chosen. If the
+question names a state ("in UP", "राजस्थान में", "ગુજરાતમાં") and the user chose
+none, that state is used as the filter (state_detect.py, a word list, no model).
 Hard filters (level, state, tag) apply before ranking.
 
 Also contains a BM25 keyword baseline (plain statistics, no model) used only
@@ -18,6 +20,7 @@ import numpy as np
 from config import (CENTRAL_BOOST, CHUNKS_JSON, FAQ_PENALTY, INDEX_NPY,
                     SCHEMES_JSON)
 from embed_client import embed
+from state_detect import detect_state
 
 
 class SchemeSearch:
@@ -27,8 +30,12 @@ class SchemeSearch:
         self.vecs = np.load(INDEX_NPY)
         self.chunk_slug = np.array([c["slug"] for c in self.chunks])
         self.is_faq = np.array([c["kind"] == "faq" for c in self.chunks])
+        self.last_detected_state = None
 
-    def search(self, query, k=5, level=None, state=None, tag=None):
+    def search(self, query, k=5, level=None, state=None, tag=None, auto_state=True):
+        self.last_detected_state = None
+        if state is None and auto_state:
+            state = self.last_detected_state = detect_state(query)
         q = embed([query], kind="query")[0]
         scores = self.vecs @ q - FAQ_PENALTY * self.is_faq
 

@@ -56,9 +56,11 @@ CHUNK_MAX_CHARS = 1500
 # FAQ chunk of a big scheme often beat the scheme that really fits. A small
 # penalty fixes this; results are stable for any value from 0.04 to 0.10.
 FAQ_PENALTY = float(os.getenv("FAQ_PENALTY", "0.05"))
-# With no state chosen, a national scheme applies to everyone, so it goes ahead
-# of a near-identical state copy (e.g. old-age pension: central vs Goa).
-CENTRAL_BOOST = float(os.getenv("CENTRAL_BOOST", "0.02"))
+# With no state chosen (and none named in the question), a national scheme applies
+# to everyone, so it goes ahead of near-identical state versions (old-age pension:
+# central vs Goa/Puducherry/Himachal). Re-tuned for 1,072 schemes (835 state):
+# 0.02 -> 0.08, checked on both the 63 tuning and 48 held-out queries.
+CENTRAL_BOOST = float(os.getenv("CENTRAL_BOOST", "0.08"))
 
 for d in (DATA_DIR, RAW_DIR, CACHE_DIR):
     d.mkdir(parents=True, exist_ok=True)
